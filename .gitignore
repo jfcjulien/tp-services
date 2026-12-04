@@ -1,0 +1,5 @@
+services.db
+*.db
+*.exe
+tp-api
+.env

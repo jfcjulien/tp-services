@@ -1,0 +1,30 @@
+[Unit]
+Description=TP Services - API REST de gestion de conteneurs Docker
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+# Utilisateur dédié, sans shell ni droits root.
+User=tpservices
+Group=tpservices
+# Secrets hors du dépôt : API_KEY=... (chmod 600, propriétaire root).
+EnvironmentFile=/etc/tp-services/tp-services.env
+# Dossier d'état géré par systemd (/var/lib/tp-services), où vit la base SQLite.
+StateDirectory=tp-services
+Environment=DB_PATH=/var/lib/tp-services/services.db
+Environment=PORT=8080
+Environment=DOCKER_HOST=unix:///var/run/docker.sock
+ExecStart=/opt/tp-services/tp-api
+Restart=on-failure
+RestartSec=3
+
+# Durcissement de base.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
