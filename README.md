@@ -51,3 +51,7 @@ Les tests n'exigent pas Docker : le client est testé contre un faux serveur HTT
 Les erreurs de l'API ont la forme `{"message": "..."}`. Une route inconnue donne 404 et une méthode non prévue donne 405 : ces deux réponses viennent du routeur natif de Go et sont en texte brut.
 
 Prérequis sur la VM : l'image doit être présente localement (`docker pull <image>`), sinon la création répond 502. Voir `docs/documentation.md` §9 pour les limites connues.
+
+## Utilisation de l'IA
+
+Une IA générative (Claude, d'Anthropic, via l'outil Claude Code) a été utilisée pour réaliser ce TP : aide à l'écriture du code, des tests et de la documentation. Le détail figure dans `docs/documentation.md` §10.

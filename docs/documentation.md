@@ -110,3 +110,15 @@ Procédure suivie :
 - **Port** : le port de l'hôte est identique au port du service. Deux services ne peuvent donc pas utiliser le même port.
 - **Données** : la base reste locale à la VM, sans sauvegarde automatique.
 - **Tests** : pas de test avec le vrai démon Docker, car Docker n'est pas installé sur le poste. Le test de concurrence `go test -race` n'a pas pu être lancé (CGO absent sur le poste).
+
+## 10. Utilisation de l'intelligence artificielle
+
+Une IA générative a été utilisée pour réaliser ce TP : **Claude**, le modèle d'Anthropic, au travers de l'outil **Claude Code**.
+
+Elle a servi à :
+
+- écrire et structurer le code Go (routes, contrôleurs, middlewares, store, client Docker) ;
+- écrire les tests unitaires et de bout en bout ;
+- rédiger le README et cette documentation.
+
+Les choix techniques ont été relus et compris avant d'être retenus. Les tests ont été exécutés et le déploiement a été réalisé sur la VM décrite au §8. L'auteur reste responsable du contenu rendu.
